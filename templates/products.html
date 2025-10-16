@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products - Watch Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  {% include 'navbar.html' %}
+
+  <div class="max-w-6xl mx-auto py-10">
+    <h2 class="text-3xl font-bold mb-6 text-center text-blue-600">Our Watches</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for product in products %}
+      <div class="bg-white rounded-xl shadow-lg p-4 flex flex-col items-center">
+        <img src="{{ product['image'] }}" alt="{{ product['name'] }}" class="w-64 h-64 object-cover rounded-md mb-4">
+        <h3 class="text-xl font-semibold">{{ product['name'] }}</h3>
+        <p class="text-gray-600 mb-2">{{ product['description'] }}</p>
+        <p class="text-blue-600 font-bold mb-4">₹{{ product['price'] }}</p>
+
+        <div class="flex space-x-3">
+          <form action="/add_to_cart/{{ product['_id'] }}" method="POST">
+            <button class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700">Add to Cart</button>
+          </form>
+          <form action="/buy/{{ product['_id'] }}" method="POST">
+            <button class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Buy Now</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</body>
+</html>

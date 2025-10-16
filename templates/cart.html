@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Cart - Watch Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <header class="bg-blue-600 text-white p-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold">Watch Store</h1>
+    <nav class="space-x-4">
+      <a href="/products" class="hover:underline">Shop</a>
+      <a href="/cart" class="hover:underline">Cart</a>
+      <a href="/logout" class="hover:underline">Logout</a>
+    </nav>
+  </header>
+
+  <main class="max-w-4xl mx-auto py-10 px-4">
+    <h2 class="text-3xl font-bold mb-8 text-blue-600">My Cart</h2>
+
+    <div id="cart-items">
+      {% if products %}
+        <div class="space-y-4">
+          {% for product in products %}
+          <div class="bg-white p-4 rounded-lg shadow-md flex justify-between items-center" id="cart-item-{{ product['_id'] }}">
+            <div class="flex items-center space-x-4">
+              <img src="{{ product['image'] }}" alt="{{ product['name'] }}" class="w-24 h-24 object-cover rounded">
+              <div>
+                <h3 class="text-xl font-bold">{{ product['name'] }}</h3>
+                <p class="text-gray-700">${{ product['price'] }}</p>
+              </div>
+            </div>
+            <button data-product-id="{{ product['_id'] | string }}" class="remove-btn bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+                Remove
+            </button>
+
+
+
+
+          </div>
+          {% endfor %}
+
+          <div class="text-right mt-4" id="cart-total">
+            <h3 class="text-2xl font-bold mb-5">Total: ${{ total }}</h3>
+            <a href="/checkout" class="bg-green-600 mt-5 text-white px-6 py-3 rounded hover:bg-green-700">Checkout</a>
+          </div>
+        </div>
+      {% else %}
+        <p class="text-center text-gray-700">Your cart is empty.</p>
+      {% endif %}
+    </div>
+  </main>
+
+<script>
+
+  document.querySelectorAll('.remove-btn').forEach(button => {
+    button.addEventListener('click', function() {
+        const productId = this.getAttribute('data-product-id');
+        removeFromCart(productId);
+    });
+  });
+  function removeFromCart(productId) {
+      fetch(`/remove_cart/${productId}`, {
+          method: 'DELETE'
+      })
+      .then(res => res.json())
+      .then(data => {
+          if (data.success) {
+              alert("Item removed successfully!");
+              document.getElementById(`product-${productId}`).remove();
+          } else {
+              alert("Failed to remove item.");
+          }
+      });
+  }
+</script>
+
+
+</body>
+</html>

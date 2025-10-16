@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Watch Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  {% include 'navbar.html' %}
+
+  <div class="flex justify-center items-center h-[90vh]">
+    <form method="POST" action="/login" class="bg-white p-8 rounded-xl shadow-lg w-96">
+      <h2 class="text-2xl font-bold mb-6 text-center text-blue-600">Login</h2>
+
+      <input type="email" name="email" placeholder="Email" required
+             class="border border-gray-300 w-full p-2 rounded-md mb-4 focus:outline-blue-500">
+      <input type="password" name="password" placeholder="Password" required
+             class="border border-gray-300 w-full p-2 rounded-md mb-6 focus:outline-blue-500">
+
+      <button type="submit" class="bg-blue-600 w-full text-white py-2 rounded-md hover:bg-blue-700 transition">
+        Login
+      </button>
+      <p class="text-center text-sm mt-4">Don’t have an account?
+        <a href="/signup" class="text-blue-600 hover:underline">Sign up</a>
+      </p>
+    </form>
+  </div>
+
+</body>
+</html>

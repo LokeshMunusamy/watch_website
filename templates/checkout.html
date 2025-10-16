@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout - Watch Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<header class="bg-blue-600 text-white p-4 flex justify-between items-center">
+  <h1 class="text-2xl font-bold">Watch Store</h1>
+  <nav class="space-x-4">
+    <a href="/products" class="hover:underline">Shop</a>
+    <a href="/cart" class="hover:underline">Cart</a>
+    <a href="/logout" class="hover:underline">Logout</a>
+  </nav>
+</header>
+
+<main class="max-w-2xl mx-auto py-10 px-4">
+  <h2 class="text-3xl font-bold mb-6 text-blue-600">Checkout</h2>
+
+  <form id="checkoutForm" class="bg-white p-6 rounded shadow-md space-y-4">
+    <input type="text" name="name" placeholder="Full Name" class="w-full p-2 border rounded" required>
+    <input type="email" name="email" placeholder="Email" class="w-full p-2 border rounded" required>
+    <input type="text" name="address" placeholder="Address" class="w-full p-2 border rounded" required>
+    <input type="text" name="phone" placeholder="Phone" class="w-full p-2 border rounded" required>
+
+    <h3 class="text-xl font-bold">Total: ${{ total }}</h3>
+    <button type="submit" class="bg-green-600 text-white px-6 py-3 rounded hover:bg-green-700 mt-5">Place Order</button>
+  </form>
+
+  <!-- Popup -->
+  <div id="popup" class="fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow hidden">
+    Your order has been placed successfully!
+  </div>
+</main>
+
+<script>
+const form = document.getElementById('checkoutForm');
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const formData = new FormData(form);
+  const response = await fetch('/checkout', {
+    method: 'POST',
+    body: formData
+  });
+
+  if (response.ok) {
+    const popup = document.getElementById('popup');
+    popup.classList.remove('hidden');
+
+    // Hide after 5 seconds
+    setTimeout(() => popup.classList.add('hidden'), 5000);
+
+    // Clear form
+    form.reset();
+  } else {
+    alert("Failed to place order");
+  }
+});
+</script>
+
+</body>
+</html>
